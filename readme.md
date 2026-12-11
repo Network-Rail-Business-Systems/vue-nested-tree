@@ -120,13 +120,13 @@ csv_details_fields = [
 
 An endpoint where an updated dataset for a specific related item can be retrieved.
 
-The request will include the ID of the top-most node to use as a reference; include a placeholder `%id` in the URL string. It will also include the related item's ID; include a placeholder '%filter' in the URL string.
+The request will include the ID of the top-most node to use as a reference; include a placeholder `~id` in the URL string. It will also include the related item's ID; include a placeholder `~filter` in the URL string.
 
 When the filter is removed a request will be sent to the same endpoint with the top-most node's ID and a null filter value; in this case an unfiltered tree should be returned.
 
 If left blank the filter select and related buttons will be hidden.
 
-`filter_url: "endpoint/%id/filter/%filter"`
+`filter_url: "endpoint/~id/filter/~filter"`
 
 ##### groups
 
@@ -168,9 +168,9 @@ If left blank percentages will be disabled and the toggle button will be hidden.
 
 A URL where a related resource can be viewed. This button is only visible when a filter is applied to the nested tree; the link will open in a new tab.
 
-The request will include the ID of the selected filter to use as a reference; include a placeholder `%id` in the URL string.
+The request will include the ID of the selected filter to use as a reference; include a placeholder `~id` in the URL string.
 
-`related_url: "my-endpoint/related/%id"`
+`related_url: "my-endpoint/related/~id"`
 
 ##### start_grouped
 
@@ -188,13 +188,13 @@ Whether to initially display the tree using percentages.
 
 An endpoint where subtree data for a given ID can be loaded.
 
-The request will include the ID of the node to use as a reference; include a placeholder `%id` in the URL string. Include a `%filter` placeholder if you wish to use filtering.
+The request will include the ID of the node to use as a reference; include a placeholder `~id` in the URL string. Include a `~filter` placeholder if you wish to use filtering.
 
 The response from the server should contain an array of "branch" objects (see the `tree` prop). Children and Subtree items will be ignored at the subtree level, and may be excluded from the response.
 
 If left blank the subtree button will be disabled for any node without a populated subtree array.
 
-`subtree_url: "my-endpoint/load-subtree/%id"`
+`subtree_url: "my-endpoint/load-subtree/~id"`
 
 ##### title
 
@@ -206,19 +206,19 @@ The overarching description for the presented tree that will be shown in the tab
 
 An endpoint where data from below the current node's level can be loaded.
 
-The request will include the ID of the node to use as a reference; include a placeholder `%id` in the URL string. Include a `%filter` placeholder if you wish to use filtering.
+The request will include the ID of the node to use as a reference; include a placeholder `~id` in the URL string. Include a `~filter` placeholder if you wish to use filtering.
 
 The response from the server should contain an array of tree objects, which may contain further children.
 
 If left blank the "expand" button will not show for nodes where `children: true` is set.
 
-`traverse_down_url: "my-endpoint/load-down/%id"`
+`traverse_down_url: "my-endpoint/load-down/~id"`
 
 ##### traverse_up_url
 
 An endpoint where data from above the current tree's level can be loaded.
 
-The request will include the ID of the topmost node to use as a reference; include a placeholder `%id` in the URL string. Include a `%filter` placeholder if you wish to use filtering.
+The request will include the ID of the topmost node to use as a reference; include a placeholder `~id` in the URL string. Include a `~filter` placeholder if you wish to use filtering.
 
 The response from the server should contain an array of tree objects, where one of the children matches the existing root nodes. 
 
@@ -230,7 +230,7 @@ Ensure that you provide a `parent` property on any tree nodes that have parents 
 
 If left blank, upward traversal will be disabled and the button will be hidden.
 
-`traverse_up_url: "my-endpoint/load-up/%id"`
+`traverse_up_url: "my-endpoint/load-up/~id"`
 
 ##### tree
 

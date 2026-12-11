@@ -446,7 +446,7 @@
             },
             processed_related_url: function ()
             {
-                return this.related_url.replace('%id', this.filter_id);
+                return this.related_url.replace('~id', this.filter_id);
             }
         },
 
