@@ -2,10 +2,6 @@
     "name": "vue-nested-tree",
     "version": "0.2.0",
     "main": "src/NestedTree.vue",
-    "scripts": {
-        "serve": "vue-cli-service serve",
-        "build": "vue-cli-service build"
-    },
     "dependencies": {
         "@fortawesome/fontawesome-svg-core": "^1",
         "@fortawesome/free-solid-svg-icons": "^5",
@@ -14,13 +10,5 @@
         "bulma": "^0",
         "core-js": "^3",
         "vue": "^2"
-    },
-    "devDependencies": {
-        "@vue/cli-plugin-babel": "^4",
-        "@vue/cli-service": "^4",
-        "@vue/test-utils": "^1",
-        "node-sass": "^6",
-        "sass-loader": "^10",
-        "vue-template-compiler": "^2"
     }
 }
